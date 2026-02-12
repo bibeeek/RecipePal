@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Pal - Share Your Recipes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">🍳 Recipe Pal</div>
+        <div class="nav-links">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#recipes" class="nav-link">Recipes</a>
+            <div id="authLinks">
+                <a href="#" id="loginBtn" class="nav-link auth-link">Login</a>
+                <a href="#" id="signupBtn" class="nav-link auth-link">Sign Up</a>
+            </div>
+            <div id="userLinks" style="display: none;">
+                <a href="#" id="myRecipesBtn" class="nav-link">My Recipes</a>
+                <a href="#" id="addRecipeBtn" class="nav-link">Add Recipe</a>
+                <span id="userName" class="nav-link">Welcome</span>
+                <a href="#" id="logoutBtn" class="nav-link auth-link">Logout</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Home Section -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>Welcome to Recipe Pal</h1>
+        <p>Discover and share delicious recipes from around the world</p>
+        <a href="#recipes" class="cta-btn">Explore Recipes</a>
+    </div>
+</section>
+
+<!-- Main Content -->
+<div class="container">
+    <!-- Recipes Section -->
+    <section id="recipes" class="section">
+        <h2>All Recipes</h2>
+        <div id="recipesLoading" class="loading">Loading recipes...</div>
+        <div id="recipesList" class="recipes-grid">
+            <!-- Recipes will be loaded here -->
+        </div>
+        <div id="pagination" class="pagination">
+            <button id="prevBtn" class="pagination-btn">← Previous</button>
+            <span id="pageInfo"></span>
+            <button id="nextBtn" class="pagination-btn">Next →</button>
+        </div>
+    </section>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipeModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="recipeDetail"></div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content modal-small">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="loginUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn-submit">Login</button>
+                <p class="form-switch">Don't have an account? <a href="#" id="switchToSignup">Sign Up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content modal-small">
+            <span class="close">&times;</span>
+            <h2>Sign Up</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="signupUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <button type="submit" class="btn-submit">Sign Up</button>
+                <p class="form-switch">Already have an account? <a href="#" id="switchToLogin">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Recipe Modal -->
+    <div id="addRecipeModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add New Recipe</h2>
+            <form id="addRecipeForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Recipe Name</label>
+                        <input type="text" id="recipeName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <input type="text" id="recipeCategory" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Region</label>
+                        <input type="text" id="recipeRegion" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Difficulty</label>
+                        <select id="recipeDifficulty" required>
+                            <option value="">Select Difficulty</option>
+                            <option value="EASY">EASY</option>
+                            <option value="BASIC">BASIC</option>
+                            <option value="MEDIUM">MEDIUM</option>
+                            <option value="CHALLENGING">CHALLENGING</option>
+                            <option value="ADVANCED">ADVANCED</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="recipeDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Cook Time (minutes)</label>
+                    <input type="number" id="recipeCookTime" min="1" required>
+                </div>
+
+                <h3>Ingredients</h3>
+                <div id="ingredientsList"></div>
+                <button type="button" id="addIngredientBtn" class="btn-secondary">+ Add Ingredient</button>
+
+                <h3>Recipe Steps</h3>
+                <div id="stepsList"></div>
+                <button type="button" id="addStepBtn" class="btn-secondary">+ Add Step</button>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Create Recipe</button>
+                    <button type="button" class="btn-cancel" onclick="document.getElementById('addRecipeModal').style.display='none'">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Update Recipe Modal -->
+    <div id="updateRecipeModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Update Recipe</h2>
+            <form id="updateRecipeForm">
+                <input type="hidden" id="updateRecipeNameHidden">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Recipe Name</label>
+                        <input type="text" id="updateRecipeName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <input type="text" id="updateRecipeCategory" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Region</label>
+                        <input type="text" id="updateRecipeRegion" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Difficulty</label>
+                        <select id="updateRecipeDifficulty" required>
+                            <option value="">Select Difficulty</option>
+                            <option value="EASY">EASY</option>
+                            <option value="BASIC">BASIC</option>
+                            <option value="MEDIUM">MEDIUM</option>
+                            <option value="CHALLENGING">CHALLENGING</option>
+                            <option value="ADVANCED">ADVANCED</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="updateRecipeDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Cook Time (minutes)</label>
+                    <input type="number" id="updateRecipeCookTime" min="1" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Update Recipe</button>
+                    <button type="button" class="btn-cancel" onclick="document.getElementById('updateRecipeModal').style.display='none'">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- My Recipes Section -->
+    <section id="myRecipes" class="section" style="display: none;">
+        <h2>My Recipes</h2>
+        <div id="myRecipesLoading" class="loading">Loading your recipes...</div>
+        <div id="myRecipesList" class="recipes-grid">
+            <!-- User's recipes will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Messages -->
+    <div id="message" class="message"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
